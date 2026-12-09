@@ -1,0 +1,676 @@
+
+
+
+ไอคอน HTML
+index
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โรงเรียนบ้านโตนยาง - อำเภอคีรีรัฐนิคม จังหวัดสุราษฎร์ธานี</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        heading: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        school: {
+                            green: '#14532d',
+                            lightGreen: '#166534',
+                            mint: '#dcfce7',
+                            gold: '#eab308',
+                            goldHover: '#ca8a04',
+                            dark: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Sarabun', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-heading { font-family: 'Prompt', sans-serif; }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(20, 83, 45, 0.92) 0%, rgba(22, 101, 52, 0.85) 60%, rgba(234, 179, 8, 0.25) 100%),
+                        url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-school-green text-white text-xs sm:text-sm py-2 px-4 border-b border-green-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span><i class="fa-solid fa-location-dot text-school-gold mr-1.5"></i>ต.กะเปา อ.คีรีรัฐนิคม จ.สุราษฎร์ธานี 84180</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-building-columns text-school-gold mr-1.5"></i>สพป.สุราษฎร์ธานี เขต 2</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#admission" class="text-school-gold hover:underline font-medium"><i class="fa-solid fa-bullhorn mr-1"></i>เปิดรับสมัครนักเรียนใหม่ ปีการศึกษา 2569</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-full bg-school-green flex items-center justify-center text-school-gold shadow-md group-hover:scale-105 transition">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-heading font-bold text-lg sm:text-xl text-school-green leading-tight">โรงเรียนบ้านโตนยาง</h1>
+                        <p class="text-xs text-slate-500 font-medium">Ban Tonyang School • เครือข่ายคีรีรัฐนิคม 1</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center gap-7 font-heading text-sm font-medium text-slate-700">
+                    <a href="#home" class="hover:text-school-green transition">หน้าแรก</a>
+                    <a href="#about" class="hover:text-school-green transition">เกี่ยวกับโรงเรียน</a>
+                    <a href="#academics" class="hover:text-school-green transition">หลักสูตรและกิจกรรม</a>
+                    <a href="#news" class="hover:text-school-green transition">ข่าวประชาสัมพันธ์</a>
+                    <a href="#personnel" class="hover:text-school-green transition">บุคลากร</a>
+                    <a href="#contact" class="hover:text-school-green transition">ติดต่อเรา</a>
+                    <a href="#admission" class="bg-school-gold hover:bg-school-goldHover text-school-dark font-semibold px-5 py-2.5 rounded-full shadow-sm transition">
+                        สมัครเรียนออนไลน์
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#home" class="block py-2 px-3 rounded-lg hover:bg-green-50 text-slate-700 font-medium">หน้าแรก</a>
+            <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-green-50 text-slate-700 font-medium">เกี่ยวกับโรงเรียน</a>
+            <a href="#academics" class="block py-2 px-3 rounded-lg hover:bg-green-50 text-slate-700 font-medium">หลักสูตรและกิจกรรม</a>
+            <a href="#news" class="block py-2 px-3 rounded-lg hover:bg-green-50 text-slate-700 font-medium">ข่าวประชาสัมพันธ์</a>
+            <a href="#personnel" class="block py-2 px-3 rounded-lg hover:bg-green-50 text-slate-700 font-medium">บุคลากร</a>
+            <a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-green-50 text-slate-700 font-medium">ติดต่อเรา</a>
+            <a href="#admission" class="block text-center mt-3 bg-school-gold text-school-dark font-semibold py-2.5 rounded-lg">สมัครเรียนออนไลน์</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-20 lg:py-28 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 text-school-gold text-xs sm:text-sm font-medium px-4 py-1.5 rounded-full mb-6">
+                    <i class="fa-solid fa-award"></i> สถานศึกษาสีขาว ปลอดยาเสพติดและอบายมุข ระดับเงิน
+                </span>
+                <h2 class="font-heading text-3xl sm:text-5xl font-bold leading-tight mb-6">
+                    มุ่งมั่นพัฒนาผู้เรียน<br>
+                    <span class="text-school-gold">ก้าวทันเทคโนโลยี มีคุณธรรม</span><br>
+                    น้อมนำเศรษฐกิจพอเพียง
+                </h2>
+                <p class="text-green-100 text-base sm:text-lg mb-8 leading-relaxed max-w-2xl">
+                    โรงเรียนบ้านโตนยาง จัดการศึกษาขั้นพื้นฐานตั้งแต่ระดับชั้นอนุบาลปีที่ 2 ถึงระดับชั้นมัธยมศึกษาปีที่ 3 
+                    มุ่งเน้นการเรียนรู้เชิงรุก (Active Learning) ทักษะอาชีพ และการดูแลช่วยเหลือนักเรียนอย่างทั่วถึง
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#admission" class="bg-school-gold hover:bg-school-goldHover text-school-dark font-heading font-semibold px-7 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> สมัครเรียน อ.2 – ม.3
+                    </a>
+                    <a href="#about" class="bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-heading font-medium px-7 py-3.5 rounded-xl transition flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info"></i> รู้จักโรงเรียนของเรา
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats Bar -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-100 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
+            <div class="p-6 text-center">
+                <div class="text-3xl font-heading font-bold text-school-green">อ.2 – ม.3</div>
+                <div class="text-sm text-slate-500 mt-1">ระดับชั้นที่เปิดสอน (โรงเรียนขยายโอกาส)</div>
+            </div>
+            <div class="p-6 text-center">
+                <div class="text-3xl font-heading font-bold text-school-green">119+</div>
+                <div class="text-sm text-slate-500 mt-1">จำนวนนักเรียนทั้งหมด</div>
+            </div>
+            <div class="p-6 text-center">
+                <div class="text-3xl font-heading font-bold text-school-green">100%</div>
+                <div class="text-sm text-slate-500 mt-1">ระบบดูแลช่วยเหลือนักเรียนรายบุคคล</div>
+            </div>
+            <div class="p-6 text-center">
+                <div class="text-3xl font-heading font-bold text-school-gold">BTS. SMART</div>
+                <div class="text-sm text-slate-500 mt-1">โมเดลพัฒนาคุณภาพสถานศึกษา</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section with Interactive Tabs -->
+    <section id="about" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-school-green font-semibold text-sm tracking-wider uppercase">เกี่ยวกับสถานศึกษา</span>
+            <h2 class="font-heading text-3xl font-bold text-slate-900 mt-2">ข้อมูลพื้นฐานโรงเรียนบ้านโตนยาง</h2>
+            <div class="w-20 h-1 bg-school-gold mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+            <!-- Left Info Card -->
+            <div class="lg:col-span-5 bg-school-green text-white rounded-2xl p-8 shadow-lg">
+                <h3 class="font-heading text-xl font-bold text-school-gold mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-school"></i> ข้อมูลสังกัดและที่ตั้ง
+                </h3>
+                <ul class="space-y-4 text-sm sm:text-base text-green-50">
+                    <li class="flex justify-between border-b border-green-800 pb-3">
+                        <span class="text-green-200">ชื่อสถานศึกษา:</span>
+                        <span class="font-semibold">โรงเรียนบ้านโตนยาง</span>
+                    </li>
+                    <li class="flex justify-between border-b border-green-800 pb-3">
+                        <span class="text-green-200">สังกัด:</span>
+                        <span class="font-semibold text-right">สพป.สุราษฎร์ธานี เขต 2 (สพฐ.)</span>
+                    </li>
+                    <li class="flex justify-between border-b border-green-800 pb-3">
+                        <span class="text-green-200">เครือข่ายสถานศึกษา:</span>
+                        <span class="font-semibold">เครือข่ายคีรีรัฐนิคม 1</span>
+                    </li>
+                    <li class="flex justify-between border-b border-green-800 pb-3">
+                        <span class="text-green-200">ที่ตั้ง:</span>
+                        <span class="font-semibold text-right">ต.กะเปา อ.คีรีรัฐนิคม จ.สุราษฎร์ธานี</span>
+                    </li>
+                    <li class="flex justify-between border-b border-green-800 pb-3">
+                        <span class="text-green-200">สีประจำโรงเรียน:</span>
+                        <span class="font-semibold flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded-full bg-green-400 inline-block"></span> เขียว – 
+                            <span class="w-3.5 h-3.5 rounded-full bg-yellow-400 inline-block"></span> เหลือง
+                        </span>
+                    </li>
+                    <li class="flex justify-between pt-1">
+                        <span class="text-green-200">คำขวัญโรงเรียน:</span>
+                        <span class="font-semibold text-school-gold">เรียนดี มีวินัย ใฝ่คุณธรรม</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right Interactive Tabs -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-100">
+                <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-4 mb-6">
+                    <button onclick="switchTab('vision')" id="tab-vision" class="tab-btn bg-school-green text-white px-4 py-2 rounded-lg text-sm font-heading font-medium transition">
+                        วิสัยทัศน์และพันธกิจ
+                    </button>
+                    <button onclick="switchTab('history')" id="tab-history" class="tab-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-2 rounded-lg text-sm font-heading font-medium transition">
+                        ประวัติโดยย่อ
+                    </button>
+                    <button onclick="switchTab('identity')" id="tab-identity" class="tab-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-2 rounded-lg text-sm font-heading font-medium transition">
+                        อัตลักษณ์และเอกลักษณ์
+                    </button>
+                </div>
+
+                <!-- Tab Content: Vision -->
+                <div id="content-vision" class="tab-content space-y-5">
+                    <div class="bg-green-50 border-l-4 border-school-green p-4 rounded-r-xl">
+                        <h4 class="font-heading font-bold text-school-green text-lg mb-1">วิสัยทัศน์ (Vision)</h4>
+                        <p class="text-slate-700 leading-relaxed">
+                            "ภายในปีการศึกษา 2570 โรงเรียนบ้านโตนยางมุ่งจัดการศึกษาให้ผู้เรียนมีคุณภาพตามมาตรฐานการศึกษา มีทักษะการเรียนรู้ในศตวรรษที่ 21 ก้าวทันเทคโนโลยี มีคุณธรรมจริยธรรม และน้อมนำหลักปรัชญาของเศรษฐกิจพอเพียงสู่การปฏิบัติ"
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-bold text-slate-800 text-lg mb-3">พันธกิจ (Mission)</h4>
+                        <ul class="space-y-2.5 text-slate-600">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-school-green mt-1"></i>
+                                <span>พัฒนาผู้เรียนให้มีความรู้ความสามารถตามหลักสูตรสถานศึกษา และส่งเสริมทักษะอาชีพตามความถนัด</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-school-green mt-1"></i>
+                                <span>ส่งเสริมคุณธรรม จริยธรรม ระเบียบวินัย และความเป็นพลเมืองดีในระบอบประชาธิปไตย</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-school-green mt-1"></i>
+                                <span>พัฒนาครูและบุคลากรทางการศึกษาให้จัดการเรียนรู้เชิงรุก (Active Learning) และใช้สื่อเทคโนโลยีดิจิทัล</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-school-green mt-1"></i>
+                                <span>เสริมสร้างความปลอดภัยในสถานศึกษาและระบบดูแลช่วยเหลือนักเรียนร่วมกับผู้ปกครองและชุมชน</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tab Content: History -->
+                <div id="content-history" class="tab-content hidden space-y-4 text-slate-600 leading-relaxed">
+                    <h4 class="font-heading font-bold text-slate-800 text-lg">ความเป็นมาของโรงเรียนบ้านโตนยาง</h4>
+                    <p>
+                        โรงเรียนบ้านโตนยาง ตั้งอยู่ในพื้นที่ตำบลกะเปา อำเภอคีรีรัฐนิคม จังหวัดสุราษฎร์ธานี ก่อตั้งขึ้นเพื่อเป็นศูนย์กลางทางการศึกษาให้กับเยาวชนในหมู่บ้านโตนยางและพื้นที่ใกล้เคียง ได้รับโอกาสทางการศึกษาอย่างทั่วถึงและเท่าเทียม
+                    </p>
+                    <p>
+                        ต่อมาได้ขยายโอกาสทางการศึกษาเปิดสอนตั้งแต่ระดับปฐมวัย (อนุบาลปีที่ 2) จนถึงระดับมัธยมศึกษาตอนต้น (มัธยมศึกษาปีที่ 3) ปัจจุบันบริหารงานภายใต้การนำของ <strong>นางสาวสุกัญญา ทิพย์พินิจ</strong> ผู้อำนวยการโรงเรียนบ้านโตนยาง ร่วมกับคณะครูและคณะกรรมการสถานศึกษาขั้นพื้นฐาน
+                    </p>
+                </div>
+
+                <!-- Tab Content: Identity -->
+                <div id="content-identity" class="tab-content hidden grid sm:grid-cols-2 gap-4">
+                    <div class="bg-amber-50 border border-amber-200 p-5 rounded-xl">
+                        <div class="w-10 h-10 rounded-lg bg-school-gold text-school-dark flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-slate-900 mb-1">อัตลักษณ์ผู้เรียน</h4>
+                        <p class="text-slate-700 font-medium">"ยิ้มง่าย ไหว้สวย รักษ์สิ่งแวดล้อม"</p>
+                        <p class="text-xs text-slate-500 mt-2">ผู้เรียนมีมารยาทงามตามวิถีไทย และมีจิตสำนึกอนุรักษ์ธรรมชาติและสิ่งแวดล้อมในท้องถิ่น</p>
+                    </div>
+                    <div class="bg-green-50 border border-green-200 p-5 rounded-xl">
+                        <div class="w-10 h-10 rounded-lg bg-school-green text-white flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-slate-900 mb-1">เอกลักษณ์สถานศึกษา</h4>
+                        <p class="text-slate-700 font-medium">"สถานศึกษาปลอดภัย ใส่ใจทักษะอาชีพ"</p>
+                        <p class="text-xs text-slate-500 mt-2">ขับเคลื่อนด้วย BTS. SMART School Model ปลอดยาเสพติดและอบายมุข</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academics & Programs -->
+    <section id="academics" class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-school-green font-semibold text-sm tracking-wider uppercase">การจัดการเรียนรู้</span>
+                <h2 class="font-heading text-3xl font-bold text-slate-900 mt-2">หลักสูตรและโครงการเด่น</h2>
+                <p class="text-slate-600 mt-3">มุ่งเน้นพัฒนาผู้เรียนรอบด้าน ทั้งวิชาการ ทักษะอาชีพ เทคโนโลยี และคุณธรรม</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200/60">
+                    <div class="w-12 h-12 rounded-xl bg-green-100 text-school-green flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-shapes"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">ระดับปฐมวัย (อ.2 – อ.3)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        ส่งเสริมพัฒนาการทั้ง 4 ด้าน (ร่างกาย อารมณ์ สังคม สติปัญญา) ผ่านกิจกรรมสร้างสรรค์และการเล่นที่เหมาะสมตามวัย
+                    </p>
+                </div>
+
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200/60">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">ระดับประถมศึกษา (ป.1 – ป.6)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        ปูพื้นฐานการอ่านออกเขียนได้ คิดคำนวณเป็น ควบคู่ทักษะการงานอาชีพ ศิลปะ และการใช้เทคโนโลยีอย่างสร้างสรรค์
+                    </p>
+                </div>
+
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200/60">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">ระดับมัธยมศึกษาตอนต้น (ม.1 – ม.3)</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        เน้นโครงงานอาชีพ การออกแบบและเทคโนโลยี คอมพิวเตอร์ และแนะแนวศึกษาต่อเพื่อเตรียมความพร้อมสู่อนาคต
+                    </p>
+                </div>
+
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200/60">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">โครงการสวนพฤกษศาสตร์โรงเรียน</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        อนุรักษ์พันธุกรรมพืชอันเนื่องมาจากพระราชดำริฯ ปลูกฝังจิตสำนึกรักษ์ธรรมชาติและการเรียนรู้จากแหล่งเรียนรู้จริง
+                    </p>
+                </div>
+
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200/60">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">สถานศึกษาสีขาว ปลอดยาเสพติด</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        ดำเนินงานด้วย BTS. SMART School Model สร้างภูมิคุ้มกันภัยยาเสพติด อบายมุข และส่งเสริมความปลอดภัยในโรงเรียน
+                    </p>
+                </div>
+
+                <div class="bg-white p-7 rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200/60">
+                    <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-campground"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">กิจกรรมลูกเสือและพัฒนาผู้เรียน</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        ฝึกทักษะชีวิต ความสามัคคี ระเบียบวินัย การอยู่ค่ายพักแรม และการบำเพ็ญประโยชน์เพื่อสังคม
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Activities with Category Filter & Modal -->
+    <section id="news" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+            <div>
+                <span class="text-school-green font-semibold text-sm tracking-wider uppercase">อัปเดตความเคลื่อนไหว</span>
+                <h2 class="font-heading text-3xl font-bold text-slate-900 mt-1">ข่าวประชาสัมพันธ์และกิจกรรม</h2>
+            </div>
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterNews('all')" class="news-filter active bg-school-green text-white px-4 py-1.5 rounded-full text-sm font-medium transition">ทั้งหมด</button>
+                <button onclick="filterNews('activity')" class="news-filter bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-1.5 rounded-full text-sm font-medium transition">กิจกรรมนักเรียน</button>
+                <button onclick="filterNews('academic')" class="news-filter bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-1.5 rounded-full text-sm font-medium transition">วิชาการและรางวัล</button>
+                <button onclick="filterNews('safety')" class="news-filter bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-1.5 rounded-full text-sm font-medium transition">ความปลอดภัย</button>
+            </div>
+        </div>
+
+        <div id="news-grid" class="grid md:grid-cols-3 gap-8">
+            <!-- News Card 1 -->
+            <article data-category="academic" class="news-card bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-lg transition flex flex-col">
+                <div class="h-48 bg-gradient-to-br from-school-green to-emerald-700 flex items-center justify-center text-white relative">
+                    <i class="fa-solid fa-trophy text-5xl text-school-gold"></i>
+                    <span class="absolute top-3 left-3 bg-white/90 text-school-green text-xs font-bold px-3 py-1 rounded-full">วิชาการและรางวัล</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <div class="text-xs text-slate-400 mb-2"><i class="fa-regular fa-calendar mr-1"></i> ปีการศึกษา 2569</div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">รับรางวัลเกียรติบัตรสถานศึกษาสีขาว ระดับเงิน</h3>
+                    <p class="text-slate-600 text-sm line-clamp-3 mb-4 flex-1">
+                        โรงเรียนบ้านโตนยางได้รับเกียรติบัตรผลงานดีเด่นระดับเงิน โครงการสถานศึกษาสีขาว ปลอดยาเสพติดและอบายมุข จากกระทรวงศึกษาธิการ
+                    </p>
+                    <button onclick="openNewsModal(0)" class="text-school-green font-semibold text-sm hover:underline inline-flex items-center gap-1">
+                        อ่านรายละเอียด <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- News Card 2 -->
+            <article data-category="activity" class="news-card bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-lg transition flex flex-col">
+                <div class="h-48 bg-gradient-to-br from-amber-600 to-yellow-600 flex items-center justify-center text-white relative">
+                    <i class="fa-solid fa-fire-flame-curved text-5xl text-white"></i>
+                    <span class="absolute top-3 left-3 bg-white/90 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">กิจกรรมนักเรียน</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <div class="text-xs text-slate-400 mb-2"><i class="fa-regular fa-calendar mr-1"></i> ภาคเรียนที่ 1/2569</div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">กิจกรรมเดินทางไกลและอยู่ค่ายพักแรมลูกเสือ-เนตรนารี</h3>
+                    <p class="text-slate-600 text-sm line-clamp-3 mb-4 flex-1">
+                        ฝึกทักษะการดำรงชีวิตในค่ายพักแรม การประกอบอาหารและการทำงานร่วมกันเป็นทีมของนักเรียนระดับชั้น ป.4 – ม.3 และลูกเสือสำรอง
+                    </p>
+                    <button onclick="openNewsModal(1)" class="text-school-green font-semibold text-sm hover:underline inline-flex items-center gap-1">
+                        อ่านรายละเอียด <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- News Card 3 -->
+            <article data-category="safety" class="news-card bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-lg transition flex flex-col">
+                <div class="h-48 bg-gradient-to-br from-slate-800 to-slate-700 flex items-center justify-center text-white relative">
+                    <i class="fa-solid fa-helmet-safety text-5xl text-school-gold"></i>
+                    <span class="absolute top-3 left-3 bg-white/90 text-slate-800 text-xs font-bold px-3 py-1 rounded-full">ความปลอดภัย</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <div class="text-xs text-slate-400 mb-2"><i class="fa-regular fa-calendar mr-1"></i> ภาคเรียนที่ 1/2569</div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900 mb-2">โครงการรณรงค์ขับขี่ปลอดภัย สวมหมวกนิรภัย 100%</h3>
+                    <p class="text-slate-600 text-sm line-clamp-3 mb-4 flex-1">
+                        สร้างความตระหนักรู้ด้านความปลอดภัยทางถนนและการใช้สื่อสังคมออนไลน์อย่างรู้เท่าทันให้แก่นักเรียนและผู้ปกครอง
+                    </p>
+                    <button onclick="openNewsModal(2)" class="text-school-green font-semibold text-sm hover:underline inline-flex items-center gap-1">
+                        อ่านรายละเอียด <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Personnel Section -->
+    <section id="personnel" class="py-20 bg-green-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-school-gold font-semibold text-sm tracking-wider uppercase">ผู้บริหารและคณะครู</span>
+                <h2 class="font-heading text-3xl font-bold mt-2">ทำเนียบบุคลากรทางการศึกษา</h2>
+                <p class="text-green-200 mt-3 text-sm sm:text-base">มุ่งมั่นปฏิบัติหน้าที่ด้วยจิตวิญญาณความเป็นครู เพื่อพัฒนาศิษย์อย่างเต็มศักยภาพ</p>
+            </div>
+
+            <!-- Director Highlight -->
+            <div class="max-w-md mx-auto bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 text-center mb-12">
+                <div class="w-24 h-24 rounded-full bg-school-gold text-school-dark mx-auto flex items-center justify-center text-3xl font-bold shadow-lg mb-4">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <span class="bg-school-gold text-school-dark text-xs font-bold px-3 py-1 rounded-full">ผู้อำนวยการสถานศึกษา</span>
+                <h3 class="font-heading text-xl font-bold mt-3">นางสาวสุกัญญา ทิพย์พินิจ</h3>
+                <p class="text-green-200 text-sm mt-1">ผู้อำนวยการโรงเรียนบ้านโตนยาง</p>
+            </div>
+
+            <!-- Faculty Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white/5 border border-white/10 rounded-xl p-5 flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-full bg-green-800 flex items-center justify-center text-school-gold text-xl shrink-0">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-semibold text-white">นายจักรวัฒน์ ชุมแดง</h4>
+                        <p class="text-xs text-school-gold">ครูชำนาญการ</p>
+                        <p class="text-xs text-green-200 mt-1">ครูประจำชั้น ป.4 • กลุ่มสาระฯ การงานอาชีพ / เทคโนโลยี / กิจกรรมลูกเสือและกิจการนักเรียน</p>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 rounded-xl p-5 flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-full bg-green-800 flex items-center justify-center text-school-gold text-xl shrink-0">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-semibold text-white">นางสาวกมลวรรณ</h4>
+                        <p class="text-xs text-school-gold">ข้าราชการครู</p>
+                        <p class="text-xs text-green-200 mt-1">กลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนา และวัฒนธรรม</p>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 rounded-xl p-5 flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-full bg-green-800 flex items-center justify-center text-school-gold text-xl shrink-0">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-heading font-semibold text-white">คณะครูและบุคลากรสายผู้สอน</h4>
+                        <p class="text-xs text-school-gold">ระดับปฐมวัย – มัธยมศึกษาตอนต้น</p>
+                        <p class="text-xs text-green-200 mt-1">ปฏิบัติการสอนครบทุกกลุ่มสาระการเรียนรู้ตามหลักสูตรแกนกลาง</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Admission Form -->
+    <section id="admission" class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+            <div class="bg-school-green p-8 text-white text-center">
+                <span class="bg-school-gold text-school-dark text-xs font-bold px-3 py-1 rounded-full uppercase">Admission 2569</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold mt-3">แบบฟอร์มแจ้งความประสงค์สมัครเรียนออนไลน์</h2>
+                <p class="text-green-100 text-sm mt-2">เปิดรับสมัครนักเรียนระดับชั้น อนุบาล 2 – มัธยมศึกษาปีที่ 3 (เรียนฟรี มีอาหารกลางวันและอุปกรณ์การเรียน)</p>
+            </div>
+            <form id="admission-form" onsubmit="handleAdmissionSubmit(event)" class="p-8 space-y-5">
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">ชื่อ – นามสกุล นักเรียน *</label>
+                        <input type="text" required placeholder="เช่น เด็กชายรักเรียน ใจดี" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-school-green focus:border-school-green outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">ระดับชั้นที่ต้องการสมัคร *</label>
+                        <select required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-school-green focus:border-school-green outline-none bg-white">
+                            <option value="">-- เลือกระดับชั้น --</option>
+                            <option>อนุบาลปีที่ 2</option>
+                            <option>อนุบาลปีที่ 3</option>
+                            <option>ประถมศึกษาปีที่ 1</option>
+                            <option>ประถมศึกษาปีที่ 2 – 6 (ย้ายเข้า)</option>
+                            <option>มัธยมศึกษาปีที่ 1</option>
+                            <option>มัธยมศึกษาปีที่ 2 – 3 (ย้ายเข้า)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">ชื่อ – นามสกุล ผู้ปกครอง *</label>
+                        <input type="text" required placeholder="ระบุชื่อผู้ปกครอง" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-school-green focus:border-school-green outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">เบอร์โทรศัพท์ติดต่อกลับ *</label>
+                        <input type="tel" required placeholder="08X-XXX-XXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-school-green focus:border-school-green outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">ที่อยู่ปัจจุบัน / หมายเหตุเพิ่มเติม</label>
+                    <textarea rows="3" placeholder="ระบุหมู่บ้าน ตำบล หรือข้อมูลเพิ่มเติม..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-school-green focus:border-school-green outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-school-green hover:bg-school-lightGreen text-white font-heading font-semibold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> ส่งข้อมูลสมัครเรียนเบื้องต้น
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-slate-900 text-slate-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full bg-school-green flex items-center justify-center text-school-gold">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <span class="font-heading font-bold text-lg text-white">โรงเรียนบ้านโตนยาง</span>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    สถานศึกษาสังกัดสำนักงานเขตพื้นที่การศึกษาประถมศึกษาสุราษฎร์ธานี เขต 2 มุ่งพัฒนาคุณภาพผู้เรียนสู่ความเป็นเลิศทางวิชาการ ทักษะอาชีพ และคุณธรรม
+                </p>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-white mb-4">ติดต่อสอบถาม</h4>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-school-gold mt-1"></i>
+                        <span>ตำบลกะเปา อำเภอคีรีรัฐนิคม จังหวัดสุราษฎร์ธานี 84180</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-clock text-school-gold"></i>
+                        <span>วันจันทร์ – วันศุกร์ เวลา 08.00 – 16.30 น.</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-globe text-school-gold"></i>
+                        <span>เครือข่ายสถานศึกษาคีรีรัฐนิคม 1</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-heading font-bold text-white mb-4">ลิงก์หน่วยงานที่เกี่ยวข้อง</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="https://www.obec.go.th" target="_blank" class="hover:text-school-gold transition"><i class="fa-solid fa-angle-right mr-1.5 text-school-gold"></i>สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน (สพฐ.)</a></li>
+                    <li><a href="https://www.surat2.go.th" target="_blank" class="hover:text-school-gold transition"><i class="fa-solid fa-angle-right mr-1.5 text-school-gold"></i>สพป.สุราษฎร์ธานี เขต 2</a></li>
+                    <li><a href="#admission" class="hover:text-school-gold transition"><i class="fa-solid fa-angle-right mr-1.5 text-school-gold"></i>ระบบรับสมัครนักเรียนออนไลน์</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 text-center text-xs text-slate-500">
+            © 2569 โรงเรียนบ้านโตนยาง อำเภอคีรีรัฐนิคม จังหวัดสุราษฎร์ธานี • สงวนลิขสิทธิ์
+        </div>
+    </footer>
+
+    <!-- News Detail Modal -->
+    <div id="news-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeNewsModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-tag" class="bg-green-100 text-school-green text-xs font-bold px-3 py-1 rounded-full">หมวดหมู่</span>
+            <h3 id="modal-title" class="font-heading font-bold text-xl text-slate-900 mt-3 mb-3">หัวข้อข่าว</h3>
+            <p id="modal-body" class="text-slate-600 text-sm leading-relaxed mb-6">รายละเอียดข่าว</p>
+            <button onclick="closeNewsModal()" class="w-full bg-school-green text-white font-heading font-medium py-2.5 rounded-xl hover:bg-school-lightGreen transition">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // About section tabs
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-school-green', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+            activeBtn.classList.add('bg-school-green', 'text-white');
+        }
+
+        // News category filter
+        function filterNews(category) {
+            document.querySelectorAll('.news-filter').forEach(btn => {
+                btn.classList.remove('bg-school-green', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            event.target.classList.remove('bg-slate-100', 'text-slate-600');
+            event.target.classList.add('bg-school-green', 'text-white');
+
+            document.querySelectorAll('.news-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // News Modal Data & Controls
+        const newsData = [
+            {
+                tag: 'วิชาการและรางวัล',
+                title: 'รับรางวัลเกียรติบัตรสถานศึกษาสีขาว ระดับเงิน',
+                body: 'โรงเรียนบ้านโตนยาง นำโดย นางสาวสุกัญญา ทิพย์พินิจ ผู้อำนวยการโรงเรียน พร้อมด้วยคณะครูและนักเรียน ได้รับเกียรติบัตรผลงานดีเด่นระดับเงิน โครงการสถานศึกษาสีขาว ปลอดยาเสพติดและอบายมุข ประจำปีการศึกษา 2568-2569 จากกระทรวงศึกษาธิการ รวมถึงผลงานระดับดีเด่นการประกวดสื่อสร้างสรรค์ Be Smart Say No To Drugs'
+            },
+            {
+                tag: 'กิจกรรมนักเรียน',
+                title: 'กิจกรรมเดินทางไกลและอยู่ค่ายพักแรมลูกเสือ-เนตรนารี',
+                body: 'กองลูกเสือโรงเรียนบ้านโตนยาง จัดกิจกรรมเดินทางไกลและอยู่ค่ายพักแรมแบบไม่ค้างคืน สำหรับลูกเสือสำรอง (อนุบาล 2 – ป.3) และลูกเสือสามัญ-สามัญรุ่นใหญ่ (ป.4 – ม.3) เพื่อฝึกทักษะการดำรงชีวิต ระเบียบวินัย การประกอบอาหารและการทำงานร่วมกันเป็นหมู่คณะ'
+            },
+            {
+                tag: 'ความปลอดภัย',
+                title: 'โครงการรณรงค์ขับขี่ปลอดภัย สวมหมวกนิรภัย 100%',
+                body: 'งานกิจการนักเรียนและความปลอดภัยในสถานศึกษา โรงเรียนบ้านโตนยาง จัดกิจกรรมอบรมให้ความรู้ด้านวินัยจราจร การสวมหมวกนิรภัย 100% รวมถึงการรู้เท่าทันสื่อสังคมออนไลน์ (Social Media Literacy) เพื่อสร้างเกราะป้องกันภัยรอบด้านให้แก่นักเรียน'
+            }
+        ];
+
+        function openNewsModal(index) {
+            document.getElementById('modal-tag').innerText = newsData[index].tag;
+            document.getElementById('modal-title').innerText = newsData[index].title;
+            document.getElementById('modal-body').innerText = newsData[index].body;
+            const modal = document.getElementById('news-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNewsModal() {
+            const modal = document.getElementById('news-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Admission form handler
+        function handleAdmissionSubmit(e) {
+            e.preventDefault();
+            alert('ส่งข้อมูลสมัครเรียนเบื้องต้นเรียบร้อยแล้ว! เจ้าหน้าที่ฝ่ายวิชาการโรงเรียนบ้านโตนยางจะติดต่อกลับไปยังหมายเลขโทรศัพท์ที่ท่านระบุไว้');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
+กำลังค้นหาในเว็บ
